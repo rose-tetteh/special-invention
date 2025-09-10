@@ -26,7 +26,7 @@ public class EmployeeService {
     private final JobRepository jobRepository;
     private final JobApplicationRepository jobApplicationRepository;
 
-    private final RecentProjectRepository recentProjectRepository;
+
 
     public Employee getOrCreateEmployeeProfile(Long userId) {
         return employeeRepository.findByUserId(userId)
@@ -107,11 +107,9 @@ public class EmployeeService {
 
     public Map<String, Object> getProfile(Long userId) {
         Employee employee = getOrCreateEmployeeProfile(userId);
-        List<RecentProject> projects = recentProjectRepository.findByEmployeeIdOrderByCreatedAtDesc(employee.getId());
         
         Map<String, Object> response = new HashMap<>();
         response.put("employee", employee);
-        response.put("recentProjects", projects);
         
         return response;
     }
@@ -136,36 +134,5 @@ public class EmployeeService {
         return employeeRepository.save(employee);
     }
 
-    public RecentProject addProject(Long userId, RecentProject project) {
-        Employee employee = getOrCreateEmployeeProfile(userId);
-        project.setEmployeeId(employee.getId());
-        return recentProjectRepository.save(project);
-    }
 
-    public RecentProject updateProject(Long projectId, RecentProject projectData) {
-        RecentProject project = recentProjectRepository.findById(projectId)
-                .orElseThrow(() -> new CustomException("Project not found"));
-        
-        if (projectData.getProjectName() != null) {
-            project.setProjectName(projectData.getProjectName());
-        }
-        if (projectData.getRole() != null) {
-            project.setRole(projectData.getRole());
-        }
-        if (projectData.getTools() != null) {
-            project.setTools(projectData.getTools());
-        }
-        if (projectData.getDuration() != null) {
-            project.setDuration(projectData.getDuration());
-        }
-        
-        return recentProjectRepository.save(project);
-    }
-
-    public void deleteProject(Long projectId) {
-        if (!recentProjectRepository.existsById(projectId)) {
-            throw new CustomException("Project not found");
-        }
-        recentProjectRepository.deleteById(projectId);
-    }
 }

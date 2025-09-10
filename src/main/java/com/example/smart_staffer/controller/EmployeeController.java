@@ -1,10 +1,8 @@
 package com.example.smart_staffer.controller;
 
 import com.example.smart_staffer.dto.ApiResponse;
-import com.example.smart_staffer.entity.Employee;
 import com.example.smart_staffer.entity.Job;
 import com.example.smart_staffer.entity.JobApplication;
-import com.example.smart_staffer.entity.RecentProject;
 import com.example.smart_staffer.service.EmployeeService;
 import com.example.smart_staffer.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -71,24 +69,5 @@ public class EmployeeController {
     }
 
 
-    @PostMapping("/projects")
-    public ResponseEntity<ApiResponse<RecentProject>> addProject(@RequestBody RecentProject project, 
-                                                               Authentication authentication) {
-        Long userId = userService.findByEmail(authentication.getName()).getId();
-        RecentProject savedProject = employeeService.addProject(userId, project);
-        return ResponseEntity.ok(ApiResponse.success("Project added", savedProject));
-    }
 
-    @PutMapping("/projects/{projectId}")
-    public ResponseEntity<ApiResponse<RecentProject>> updateProject(@PathVariable Long projectId, 
-                                                                   @RequestBody RecentProject projectData) {
-        RecentProject updatedProject = employeeService.updateProject(projectId, projectData);
-        return ResponseEntity.ok(ApiResponse.success("Project updated", updatedProject));
-    }
-
-    @DeleteMapping("/projects/{projectId}")
-    public ResponseEntity<ApiResponse<String>> deleteProject(@PathVariable Long projectId) {
-        employeeService.deleteProject(projectId);
-        return ResponseEntity.ok(ApiResponse.success("Project deleted"));
-    }
 }
