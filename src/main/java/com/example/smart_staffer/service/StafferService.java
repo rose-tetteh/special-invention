@@ -15,6 +15,7 @@ import com.example.smart_staffer.service.EmailService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -30,6 +31,7 @@ public class StafferService {
     private final EmployeeRepository employeeRepository;
     private final UserRepository userRepository;
     private final EmailService emailService;
+    private final AIService aiService;
 
     public Map<String, Object> getDashboardData() {
         Map<String, Object> stats = new HashMap<>();
@@ -56,6 +58,22 @@ public class StafferService {
         return jobs;
     }
 
+    @Transactional
+    public Job createJobWithAI(Job job, MultipartFile file) {
+        job.setStatus(JobStatus.OPEN);
+        Job savedJob = jobRepository.save(job);
+        
+        if (file != null && !file.isEmpty()) {
+            try {
+                aiService.uploadFileToAI(file, savedJob.getId());
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to upload file to AI service: " + e.getMessage(), e);
+            }
+        }
+        
+        return savedJob;
+    }
+    
     public Job createJob(Job job) {
         job.setStatus(JobStatus.OPEN);
         return jobRepository.save(job);

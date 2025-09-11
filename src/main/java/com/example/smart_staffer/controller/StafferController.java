@@ -37,7 +37,7 @@ public class StafferController {
     }
 
     @PostMapping("/jobs")
-    public ResponseEntity<ApiResponse<Long>> createJob(
+    public ResponseEntity<ApiResponse<Job>> createJob(
             @RequestPart("job") String jobJson,
             @RequestPart(value = "file", required = false) MultipartFile file) {
         try {
@@ -48,8 +48,8 @@ public class StafferController {
                 job.setFile(fileUrl);
             }
             
-            Job createdJob = stafferService.createJob(job);
-            return ResponseEntity.ok(ApiResponse.success("Job created successfully", createdJob.getId()));
+            Job createdJob = stafferService.createJobWithAI(job, file);
+            return ResponseEntity.ok(ApiResponse.success("Job created successfully", createdJob));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(ApiResponse.error("Failed to create job: " + e.getMessage()));
         }
