@@ -2,6 +2,7 @@ package com.example.smart_staffer.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
@@ -17,8 +18,10 @@ import java.io.IOException;
 @Slf4j
 public class AIService {
 
-    private final RestTemplate restTemplate = new RestTemplate();
-    private static final String AI_ENDPOINT = "http://localhost:8000/api/ai/chatbot/upload_file";
+    private final RestTemplate restTemplate;
+    
+    @Value("${ai.endpoint.url}")
+    private String aiEndpointUrl;
 
     public void uploadFileToAI(MultipartFile file, Long jobId) {
         try {
@@ -36,7 +39,7 @@ public class AIService {
 
             HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
 
-            ResponseEntity<String> response = restTemplate.postForEntity(AI_ENDPOINT, requestEntity, String.class);
+            ResponseEntity<String> response = restTemplate.postForEntity(aiEndpointUrl, requestEntity, String.class);
 
             if (response.getStatusCode() != HttpStatus.OK) {
                 throw new RuntimeException("AI service returned non-200 status: " + response.getStatusCode());
