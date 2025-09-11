@@ -45,7 +45,15 @@ public class StafferService {
     }
 
     public List<Job> getAllJobs() {
-        return jobRepository.findAll();
+        List<Job> jobs = jobRepository.findAll();
+        
+        // Add application count to each job
+        for (Job job : jobs) {
+            long applicationCount = jobApplicationRepository.countByJobId(job.getId());
+            job.setApplicationCount(applicationCount);
+        }
+        
+        return jobs;
     }
 
     public Job createJob(Job job) {

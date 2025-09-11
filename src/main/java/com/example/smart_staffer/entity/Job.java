@@ -52,6 +52,9 @@ public class Job {
     @JdbcTypeCode(SqlTypes.JSON)
     private List<String> requiredSkills;
 
+    @Transient
+    private Long applicationCount;
+
     @CreationTimestamp
     private LocalDateTime createdAt;
 

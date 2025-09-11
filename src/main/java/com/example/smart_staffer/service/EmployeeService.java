@@ -50,17 +50,8 @@ public class EmployeeService {
         return response;
     }
 
-    public Map<String, Object> getJobs(String search, String skill, String duration, int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<Job> jobPage = jobRepository.findJobsWithFilters(JobStatus.OPEN, search, pageable);
-        
-        Map<String, Object> response = new HashMap<>();
-        response.put("jobs", jobPage.getContent());
-        response.put("totalElements", jobPage.getTotalElements());
-        response.put("totalPages", jobPage.getTotalPages());
-        response.put("currentPage", page);
-        
-        return response;
+    public List<Job> getAllJobs() {
+        return jobRepository.findAll();
     }
 
     public Job getJobDetails(Long jobId) {

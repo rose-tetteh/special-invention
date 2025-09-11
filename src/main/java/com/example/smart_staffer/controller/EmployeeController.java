@@ -29,14 +29,8 @@ public class EmployeeController {
     }
 
     @GetMapping("/jobs")
-    public ResponseEntity<ApiResponse<Map<String, Object>>> getJobs(
-            @RequestParam(required = false) String search,
-            @RequestParam(required = false) String skill,
-            @RequestParam(required = false) String duration,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        
-        Map<String, Object> jobs = employeeService.getJobs(search, skill, duration, page, size);
+    public ResponseEntity<ApiResponse<List<Job>>> getJobs() {
+        List<Job> jobs = employeeService.getAllJobs();
         return ResponseEntity.ok(ApiResponse.success("Jobs retrieved", jobs));
     }
 
