@@ -101,9 +101,9 @@ public class StafferController {
         return ResponseEntity.ok(ApiResponse.success("Bulk email sent successfully", result));
     }
 
-    @GetMapping("/employees/{employeeId}")
-    public ResponseEntity<ApiResponse<Map<String, Object>>> getEmployeeData(@PathVariable Long employeeId) {
-        Map<String, Object> employeeData = stafferService.getEmployeeData(employeeId);
+    @GetMapping("/employees/{userId}")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getEmployeeData(@PathVariable Long userId) {
+        Map<String, Object> employeeData = stafferService.getEmployeeDataByUserId(userId);
         return ResponseEntity.ok(ApiResponse.success("Employee data retrieved", employeeData));
     }
 

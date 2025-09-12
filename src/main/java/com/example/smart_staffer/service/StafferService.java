@@ -193,14 +193,14 @@ public class StafferService {
         return result;
     }
 
-    public Map<String, Object> getEmployeeData(Long employeeId) {
-        Employee employee = employeeRepository.findById(employeeId)
-                .orElseThrow(() -> new CustomException("Employee not found"));
-        
-        User user = userRepository.findById(employee.getUserId())
+    public Map<String, Object> getEmployeeDataByUserId(Long userId) {
+        User user = userRepository.findById(userId)
                 .orElseThrow(() -> new CustomException("User not found"));
         
-        List<JobApplication> applications = jobApplicationRepository.findByEmployeeIdOrderByAppliedAtDesc(employeeId);
+        Employee employee = employeeRepository.findByUserId(userId)
+                .orElseThrow(() -> new CustomException("Employee not found"));
+        
+        List<JobApplication> applications = jobApplicationRepository.findByEmployeeIdOrderByAppliedAtDesc(employee.getId());
         
         Map<String, Object> response = new HashMap<>();
         response.put("employee", employee);
